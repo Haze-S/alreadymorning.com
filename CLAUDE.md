@@ -13,12 +13,10 @@
 | 종류 | 허용 값 |
 |---|---|
 | 회사명 | `벌써아침` · `alreadymorning` · `Beolsseo Achim` |
-| 도메인 | `alreadymorning.com` (하위 도메인 포함) |
+| 도메인 | `alreadymorning.com` (하위 도메인 포함), `beolsseo.com` (하위 도메인 포함, 신규 프로젝트 「벌써 마감」, 대표 결정 2026-12-09) |
 | 앱 ID · 패키지 · 번들 | `com.alreadymorning.*` (권장) 또는 **우리 제품명** 기반 — 던전 컴퍼니 Android `com.dungeoncompany.app` 처럼 |
 | 이메일 | `*@alreadymorning.com` |
 | 저작권 표기 | `© 벌써아침` / `© alreadymorning` |
-
-(`beolsseo.com` 은 **블로그 전용**이며 회사와 연결해 표기하지 않는다 — 별도 규칙.)
 
 ## 🔴 절대 금지
 
