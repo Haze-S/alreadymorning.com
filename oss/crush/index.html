@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>오픈소스 소스 공개 | 던전 크러시</title>
+<meta name="description" content="던전 크러시 앱에 들어 있는 MPL-2.0 오픈소스의 소스를 얻는 곳입니다.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="canonical" href="https://alreadymorning.com/oss/crush/">
+</head>
+<body>
+<header class="hd">
+  <div class="hd-in">
+    <a class="mark" href="/"><img src="/assets/img/logo-mark-light.svg" alt="" width="117" height="62">벌써아침</a>
+    <nav class="gnb">
+      <a href="/">홈</a>
+      <a href="/games">게임</a>
+      <a href="/about">회사 소개</a>
+      <a href="mailto:contact@alreadymorning.com">문의</a>
+    </nav>
+    <details class="mnav">
+      <summary aria-label="메뉴 열기"><span></span><span></span><span></span></summary>
+      <div class="mnav-panel">
+        <a href="/">홈</a>
+        <a href="/games">게임</a>
+        <a href="/about">회사 소개</a>
+        <a href="mailto:contact@alreadymorning.com">문의</a>
+      </div>
+    </details>
+  </div>
+</header>
+
+<main class="doc">
+<h1>오픈소스 소스 공개 (던전 크러시)</h1>
+<p>서비스: 던전 크러시 &nbsp;|&nbsp; <a href="#en" lang="en">English</a></p>
+
+<p>던전 크러시 앱에는 Mozilla Public License 2.0(MPL-2.0)을 따르는 플러그인 두 개가 들어 있습니다. 이 페이지는 그 두 플러그인의 소스를 얻는 곳입니다. 다른 오픈소스의 이름, 판, 저작권 고지와 라이선스 원문은 앱 안 「도움말」 맨 아래의 「오픈소스 고지」에 있습니다.</p>
+
+<h2>1. @capgo/native-purchases 8.7.0</h2>
+<ul>
+<li>라이선스: MPL-2.0</li>
+<li>원래 소스: <a href="https://github.com/Cap-go/capacitor-native-purchases">https://github.com/Cap-go/capacitor-native-purchases</a> (npm 패키지 @capgo/native-purchases 판 8.7.0)</li>
+<li>벌써아침이 고친 파일은 하나입니다: <code>ios/Sources/NativePurchasesPlugin/NativePurchasesPlugin.swift</code> (iOS 판에서만 쓰입니다. Android 판은 고치지 않았습니다.)</li>
+<li>고친 파일 전체: <a href="native-purchases-8.7.0/NativePurchasesPlugin.swift.txt">NativePurchasesPlugin.swift</a></li>
+<li>원래 판과 다른 곳: <a href="native-purchases-8.7.0/native-purchases-8.7.0.patch.txt">native-purchases-8.7.0.patch</a></li>
+<li>고친 까닭: 구매한 상품을 앱이 지급하기 전에 플러그인이 거래를 끝내지 않게 했습니다. 거래는 앱이 지급을 마친 뒤에 끝냅니다.</li>
+</ul>
+
+<h2>2. @capgo/capacitor-social-login 8.5.10</h2>
+<ul>
+<li>라이선스: MPL-2.0</li>
+<li>고치지 않고 그대로 씁니다.</li>
+<li>원래 소스: <a href="https://github.com/Cap-go/capacitor-social-login">https://github.com/Cap-go/capacitor-social-login</a> (npm 패키지 @capgo/capacitor-social-login 판 8.5.10)</li>
+</ul>
+
+<h2>3. MPL-2.0 원문</h2>
+<p><a href="MPL-2.0.txt">MPL-2.0.txt</a> (영어 원문)</p>
+
+<p>앱이 쓰는 판이 바뀌면 이 페이지도 함께 고칩니다. 문의: <a href="mailto:support@alreadymorning.com">support@alreadymorning.com</a></p>
+
+<h2 id="en" lang="en">Open source code (Dungeon Crush)</h2>
+<div lang="en">
+<p>The Dungeon Crush app includes two plugins licensed under the Mozilla Public License 2.0 (MPL-2.0). This page is where you can get their source code. The names, versions, copyright notices and license texts of the other open source software are in the app, under Help, then Open Source Notices.</p>
+<ul>
+<li>@capgo/native-purchases 8.7.0 (MPL-2.0). Original source: <a href="https://github.com/Cap-go/capacitor-native-purchases">https://github.com/Cap-go/capacitor-native-purchases</a> (npm package version 8.7.0). We changed one file, <code>ios/Sources/NativePurchasesPlugin/NativePurchasesPlugin.swift</code>, used only on iOS. The changed file: <a href="native-purchases-8.7.0/NativePurchasesPlugin.swift.txt">NativePurchasesPlugin.swift</a>. The difference from the original: <a href="native-purchases-8.7.0/native-purchases-8.7.0.patch.txt">native-purchases-8.7.0.patch</a>. Why: the plugin no longer finishes a transaction before the app has delivered the purchase. The app finishes it after delivery.</li>
+<li>@capgo/capacitor-social-login 8.5.10 (MPL-2.0), used without changes. Source: <a href="https://github.com/Cap-go/capacitor-social-login">https://github.com/Cap-go/capacitor-social-login</a> (npm package version 8.5.10).</li>
+<li>MPL-2.0 license text: <a href="MPL-2.0.txt">MPL-2.0.txt</a></li>
+</ul>
+<p>Questions: <a href="mailto:support@alreadymorning.com">support@alreadymorning.com</a></p>
+</div>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-grid">
+    <div class="ft-brand">
+      <img class="ft-logo" src="/assets/img/logo-light.svg" alt="벌써아침" width="117" height="115">
+    </div>
+    <div>
+      <h4>Games</h4>
+      <nav>
+        <a href="/dungeon">던전 컴퍼니</a>
+        <a href="/crush/">던전 크러시</a>
+        <a href="/wisp/">위습크로스</a>
+        <a href="/overtime">마왕님 야근 사수</a>
+      </nav>
+    </div>
+    <div>
+      <h4>Company</h4>
+      <nav>
+        <a href="/about">회사 소개</a>
+        <a href="mailto:support@alreadymorning.com">게임 문의</a>
+        <a href="mailto:contact@alreadymorning.com">사업과 제휴 문의</a>
+      </nav>
+    </div>
+    <div>
+      <h4>Legal</h4>
+      <nav>
+        <a href="/terms.html">이용약관</a>
+        <a href="/privacy.html">개인정보처리방침</a>
+        <a href="/crush/refund.html">환불정책</a>
+        <a href="/odds.html">확률 공시</a>
+      </nav>
+    </div>
+  </div>
+  <div class="wrap ft-biz">
+    <span>상호 벌써아침</span>
+    <span>대표 송현정</span>
+    <span>사업자등록번호 818-10-02994</span>
+    <span>통신판매업 신고번호 제 2026-부산진구-1275 호</span>
+    <span>부산광역시 부산진구 연수로 29</span>
+    <span>070-7954-6929</span>
+  </div>
+  <div class="wrap ft-meta">
+    <span>© 2026 벌써아침</span>
+    <a href="mailto:support@alreadymorning.com">support@alreadymorning.com</a>
+  </div>
+</footer>
+</body>
+</html>

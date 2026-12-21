@@ -1,0 +1,32 @@
+diff --git a/node_modules/@capgo/native-purchases/ios/Sources/NativePurchasesPlugin/NativePurchasesPlugin.swift b/node_modules/@capgo/native-purchases/ios/Sources/NativePurchasesPlugin/NativePurchasesPlugin.swift
+index 943c15a..8206ea7 100644
+--- a/node_modules/@capgo/native-purchases/ios/Sources/NativePurchasesPlugin/NativePurchasesPlugin.swift
++++ b/node_modules/@capgo/native-purchases/ios/Sources/NativePurchasesPlugin/NativePurchasesPlugin.swift
+@@ -52,10 +52,13 @@ public class NativePurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
+                         jwsRepresentation: result.jwsRepresentation,
+                         alwaysIncludeWillCancel: true
+                     )
+-                    await transaction.finish()
++                    // dungeon-crush #882: do not finish here. The app finishes after it has granted
++                    // (acknowledgePurchase). Finishing here drops unfinished consumables delivered at
++                    // launch and approved Ask to Buy before the app sees them. Retain the event so a
++                    // listener added later still receives it.
+                     try? await Task.sleep(nanoseconds: 500_000_000)
+                     await MainActor.run {
+-                        self?.notifyListeners("transactionUpdated", data: payload)
++                        self?.notifyListeners("transactionUpdated", data: payload, retainUntilConsumed: true)
+                     }
+                 case .unverified(let transaction, let error):
+                     await MainActor.run {
+@@ -145,9 +148,8 @@ public class NativePurchasesPlugin: CAPPlugin, CAPBridgedPlugin {
+         Task {
+             do {
+                 try await AppStore.sync()
+-                for transaction in SKPaymentQueue.default().transactions {
+-                    SKPaymentQueue.default().finishTransaction(transaction)
+-                }
++                // dungeon-crush #882: do not finish the StoreKit 1 queue here. The app finishes each
++                // transaction itself after it has granted (acknowledgePurchase).
+                 await MainActor.run { call.resolve() }
+             } catch {
+                 await MainActor.run { call.reject(error.localizedDescription) }
