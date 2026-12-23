@@ -421,3 +421,6 @@ table.odds .num{text-align:right;font-variant-numeric:tabular-nums}
   background:#fff;border-radius:14px;box-shadow:0 0 0 1px rgba(229,231,235,.8),0 6px 18px -10px rgba(33,55,78,.18)}
 .ha-mini b{font-size:1.02rem;color:#131A2B;line-height:1.4}
 .ha-games .ha-mini .ha-tag.st-plan{background:#F4F6F9}
+/* 아래쪽 묶음 제목이 우리말인 페이지: 영문용 글자 간격과 대문자 처리를 끄고, 흐린 글씨를 진하게 */
+.ft.ko h4{font-size:.9rem;letter-spacing:0;text-transform:none;color:#fff}
+.ft.ko .ft-biz,.ft.ko .ft-meta,.ft.ko .ft-meta a{color:#A8B2C4}
