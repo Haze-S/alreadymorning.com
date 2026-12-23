@@ -1,4 +1,4 @@
-/* 오버타임 새 모습 시안: 게임 바닥(모눈 종이)과 게임 글씨 위에서 읽는 페이지.
+/* /overtime 페이지: 게임 바닥(모눈 종이)과 게임 글씨 위에서 읽는 페이지.
    색은 게임 색표 그대로(종이, 잉크, 도장 빨강). 간격은 8의 배수.
    손글씨 Gaegu 는 게임에 실린 글꼴에서 이 페이지에 쓰는 글자만 뽑음(SIL OFL, OFL-Gaegu.txt). */
 @font-face{font-family:"Gaegu OT";src:url(/assets/fonts/gaegu-overtime.woff) format("woff");font-weight:700;font-display:swap}

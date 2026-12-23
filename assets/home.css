@@ -1,4 +1,4 @@
-/* 홈 새 모습 시안: 밤새 놀다 아침 6시, 아직 불 켜진 창.
+/* 홈: 밤새 놀다 아침 6시, 아직 불 켜진 창.
    바탕은 한 색, 강조색은 불 켜진 창과 주 단추에만. 간격은 8의 배수. */
 .hm{--sky:#E4EDF7;--shade:#D3DFEC}
 .hm h1,.hm h2,.hm h3,.hm p,.hm dl,.hm dd{margin:0}
@@ -15,7 +15,6 @@
 
 /* 붙박이 머리말에 가리지 않게 */
 .hm-games{scroll-margin-top:32px}
-.hm a{scroll-margin:72px 0}
 
 /* 선 그림 */
 .hm-fig{display:block;width:100%;height:auto;touch-action:pan-y;cursor:crosshair}
