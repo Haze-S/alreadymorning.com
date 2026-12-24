@@ -1,0 +1,106 @@
+/* /overtime 페이지: 게임 바닥(모눈 종이)과 게임 글씨 위에서 읽는 페이지.
+   색은 게임 색표 그대로(종이, 잉크, 도장 빨강). 간격은 8의 배수.
+   손글씨 Gaegu 는 게임에 실린 글꼴에서 이 페이지에 쓰는 글자만 뽑음(SIL OFL, OFL-Gaegu.txt). */
+@font-face{font-family:"Gaegu OT";src:url(/assets/fonts/gaegu-overtime.woff) format("woff");font-weight:700;font-display:swap}
+.ot{--paper:#E7DEC7;--grid:#DACFB3;--card:#F4EEDD;--ink:#302A22;--soft:#5C5344;--red:#B8342A;
+  --hand:"Gaegu OT","Noto Sans KR",sans-serif;
+  color:var(--ink);background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);background-size:64px 64px}
+.ot h1,.ot h2,.ot p,.ot dl,.ot dd,.ot figure,.ot ul{margin:0}
+.ot h1,.ot h2{font-family:var(--hand);font-weight:700;color:var(--ink);letter-spacing:-.03em;word-spacing:-.22em;text-wrap:balance}
+.ot h2{font-size:clamp(2.25rem,4.6vw,3.5rem);line-height:1.1}
+.ot p,.ot li{text-wrap:pretty}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.ot .hd{position:relative;background:var(--ink)}
+.ot .mnav-panel{background:#443C31}
+
+/* 붙박이 시계에 가리지 않게 */
+.ot a,.ot button{scroll-margin:80px 0}
+
+/* 게임 위쪽 시계: 페이지를 내리면 9시에서 18시로 간다 */
+.ot-hud{position:sticky;top:8px;z-index:40;display:flex;align-items:center;gap:16px;width:min(560px,calc(100% - 32px));height:56px;margin:8px auto 0;padding:0 16px;
+  background:var(--card);border:3px solid var(--ink);border-radius:8px;font-size:.875rem;font-weight:700;white-space:nowrap}
+.ot-hud b{font-family:var(--hand);font-size:2.25rem;line-height:1;font-variant-numeric:tabular-nums;min-width:2.6em;text-align:center}
+.ot-hud i{flex:1;height:16px;border:2px solid var(--ink);border-radius:4px;background:#fff;overflow:hidden}
+.ot-hud s{display:block;height:100%;background:var(--sun);transform:scaleX(0);transform-origin:0 0}
+
+.ot-hero .wrap{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:32px;align-items:end;padding-top:32px}
+.ot-copy{padding-bottom:48px}
+.ot-hero h1{font-size:clamp(4rem,10.5vw,8.25rem);line-height:.92;margin-left:-.06em!important}
+.ot-hero h1 small{display:block;margin:0 0 .1em .1em;font-size:.4em;letter-spacing:-.03em;word-spacing:-.2em}
+.ot-goal{margin-top:24px!important;font-family:var(--hand);font-size:clamp(1.625rem,2.8vw,2.25rem);line-height:1.2;word-spacing:-.2em;color:var(--red)}
+.ot-goal+p{margin-top:16px;max-width:32em;font-size:1.0625rem}
+.ot-box{margin-top:24px!important;max-width:496px;padding:16px 24px;background:var(--card);border:3px solid var(--ink);border-radius:8px}
+.ot-box div{display:flex;gap:24px;padding:4px 0}
+.ot-box dt{flex:0 0 40px;font-weight:900}
+.ot-maou{width:116%;max-width:none;margin:0 0 -28px -16%}
+
+.ot-shots figure img{width:100%;border:3px solid var(--ink);border-radius:8px;background:var(--card)}
+.ot-shots figcaption{margin-top:8px;font-weight:700}
+.ot-shots.two .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px}
+
+.ot-how{padding:96px 0}
+.ot-how .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px;align-items:center}
+.ot-how ul{margin-top:32px;padding:0;list-style:none;font-size:1.125rem;font-weight:500;max-width:27em}
+.ot-how li{padding:16px 0;border-top:2px solid var(--ink)}
+.ot-how li:last-child{border-bottom:2px solid var(--ink)}
+
+/* 반려 서류 더미: 누르면 도장이 찍히고 왼쪽으로 넘어간다 */
+.ot-desk{min-width:0;text-align:center}
+.ot-desk p{margin-top:16px;min-height:2rem;font-family:var(--hand);font-size:1.5rem;line-height:1.3;word-spacing:-.2em}
+.ot-pile:disabled{cursor:default}
+.ot-pile{position:relative;display:block;width:100%;max-width:480px;height:352px;margin:0 auto;padding:0;border:0;background:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.sh{position:absolute;left:50%;top:32px;width:216px;transform:translateX(16px) rotate(2deg);transition:transform .28s ease-out}
+.sh svg{display:block;width:100%;fill:none;stroke:var(--ink);stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.sh .pp{fill:var(--card)}
+.sh .tx{stroke:#A79C84}
+.sh text{word-spacing:-.25em;font:700 23px var(--hand);fill:var(--ink);stroke:none}
+.sh b{position:absolute;left:50%;top:58%;padding:4px 16px 8px;border:5px solid var(--red);border-radius:8px;color:var(--red);font:700 3.5rem/1 var(--hand);white-space:nowrap;
+  transform:translate(-50%,-50%) rotate(-12deg);opacity:0}
+.sh.no b{opacity:1}
+.s3{z-index:1;transform:translate(28px,8px) rotate(7deg)}
+.s2{z-index:2;transform:translate(8px,4px) rotate(-3deg)}
+.s1{z-index:3}
+.s0{z-index:4;transform:translate(-228px,-4px) rotate(-8deg)}
+.sh.hit{z-index:5}
+.sh.hit b{opacity:1;animation:slam .16s ease-in}
+.sh.back{transition:none}
+@keyframes slam{from{opacity:0;transform:translate(-50%,-50%) rotate(-12deg) scale(1.8)}}
+.ot-pile:hover .s1:not(.hit){transform:translate(16px,-8px) rotate(1deg)}
+
+.ot-world{padding:96px 0}
+.ot-world .wrap>div>p{margin-top:16px;max-width:40em}
+.ot-world,.ot-how{overflow-x:clip}
+.ot-links{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px;margin-top:32px}
+.ot-links a{display:flex;align-items:center;gap:24px;color:var(--ink);line-height:1.6}
+.ot-links a:hover{text-decoration:none}
+.ot-links img{width:208px;flex:0 0 auto;aspect-ratio:16/9;object-fit:cover;border:3px solid var(--ink);border-radius:8px}
+.ot-links b{display:block;font-size:1.25rem}
+.ot-links a:hover b{text-decoration:underline;text-underline-offset:4px}
+.ot :focus-visible{outline:3px solid var(--red);outline-offset:3px}
+
+.ot .ft{background:var(--ink)}
+.ot .ft a,.ot .ft.ko .ft-biz,.ot .ft.ko .ft-meta,.ot .ft.ko .ft-meta a{color:#CFC6B2}
+
+@media (max-width:900px){
+  .ot-hero .wrap{grid-template-columns:1fr;gap:0;padding-top:24px}
+  .ot-hero h1{font-size:clamp(3.5rem,21vw,6rem)}
+  .ot-hud .lb{display:none}
+  .ot-copy{display:contents}
+  .ot-goal{margin-top:16px!important}
+  .ot-maou{order:1;justify-self:center;width:76%;max-width:360px;margin:0 0 -16px}
+  .ot-box{order:2;position:relative;margin-top:0!important;max-width:none;padding:8px 16px}
+  .ot-shots{margin-top:40px}
+  .ot-shots.two .wrap,.ot-how .wrap,.ot-links{grid-template-columns:1fr;gap:32px}
+  .ot-how,.ot-world{padding:64px 0}
+  .ot-how .wrap{gap:24px}
+  .ot-pile{height:264px}
+  .sh{width:160px;top:24px}
+  .s3{transform:translate(-8px,6px) rotate(7deg)}
+  .s2{transform:translate(-14px,4px) rotate(-3deg)}
+  .s1{transform:translate(-8px) rotate(2deg)}
+  .s0{transform:translate(-152px,-4px) rotate(-8deg)}
+  .ot-pile:hover .s1:not(.hit){transform:translate(-8px) rotate(2deg)}
+  .ot-links a{gap:16px}
+  .ot-links img{width:136px}
+}
