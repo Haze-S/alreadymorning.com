@@ -5,18 +5,18 @@
 > **이 절은 이 파일에서 가장 먼저 읽는다.** 새 식별자(앱 ID·번들 ID·패키지명·도메인·이메일·저작권 표기·
 > 스토어 등록 정보·git 설정)를 만들기 전에 반드시 여기를 확인한다. 대표 지시 2026-09-16.
 
-이 레포의 소유자는 **벌써아침** (영문 `alreadymorning` / `Beolsseo Achim`, 대표 송현정, 개인사업자,
+이 레포의 소유자는 **벌써아침** (영문 `alreadymorning` / `Beolsseo Achim` / `Already Morning`(대표 12/14), 대표 송현정, 개인사업자,
 사업자등록번호 818-10-02994)이다. **이것 외의 어떤 회사도 우리가 아니다.**
 
 ## 허용되는 식별자 — 이 목록에 없으면 만들지 말고 대표에게 묻는다
 
 | 종류 | 허용 값 |
 |---|---|
-| 회사명 | `벌써아침` · `alreadymorning` · `Beolsseo Achim` |
+| 회사명 | `벌써아침` · `alreadymorning` · `Beolsseo Achim`, `Already Morning` |
 | 도메인 | `alreadymorning.com` (하위 도메인 포함) |
 | 앱 ID · 패키지 · 번들 | `com.alreadymorning.*` (권장) 또는 **우리 제품명** 기반 — 던전 컴퍼니 Android `com.dungeoncompany.app` 처럼 |
 | 이메일 | `*@alreadymorning.com` |
-| 저작권 표기 | `© 벌써아침` / `© alreadymorning` |
+| 저작권 표기 | `© 벌써아침` / `© alreadymorning` / `© Already Morning` |
 
 (`beolsseo.com` 은 **블로그 전용**이며 회사와 연결해 표기하지 않는다 — 별도 규칙.)
 
